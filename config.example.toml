@@ -1,0 +1,57 @@
+# Default Vapor configuration
+# Location: ~/.vapor/config.toml
+
+[proxy]
+# Address to listen on
+listen = "127.0.0.1:8080"
+# Maximum request body size
+max_body_size = "10MB"
+
+[compress]
+# Enable input token compression
+enabled = true
+# Tier 1: Rules-based compression (filler removal, dedup, boilerplate stripping)
+tier1 = true
+# Tier 2: N-gram BNSI scoring (requires trained n-gram tables)
+tier2 = true
+# Tier 3: ONNX model scoring (requires onnx feature + model file)
+tier3 = false
+# Path to embedded ONNX model (only used if tier3 = true)
+embedded_model = "none"
+# Cross-request delta cache (hash sections, skip unchanged)
+delta_cache = true
+# Dynamic tool routing (only send relevant tools)
+tool_routing = true
+# Normalize user input (filler phrases, greetings, whitespace)
+user_input_preprocessing = true
+# Living_Context.md persistent context manager
+living_context = true
+
+[vapor]
+# Enable output token compression
+enabled = true
+# Compression level: off, l1, l2, l3, adaptive
+# - off:      No compression
+# - l1:       ~25-35% savings, safe for all tasks
+# - l2:       ~40-55% savings, developer workflows
+# - l3:       ~60-75% savings, maximum compression
+# - adaptive: ~35-50% savings, auto-detects task type (recommended)
+level = "adaptive"
+# Inject stop_sequences to cut postscript generation
+inject_stop_sequences = true
+# Inject max_tokens parameter
+inject_max_tokens = false
+# Inject frequency_penalty (OpenAI/DeepSeek only)
+inject_frequency_penalty = false
+# Apply per-model tuning rules (e.g., cap reasoning models to L1)
+model_tuning = true
+
+[metrics]
+# Record compression statistics to SQLite
+enabled = true
+# Database path (~ is expanded)
+db_path = "~/.vapor/metrics.db"
+
+[logging]
+# Log level: trace, debug, info, warn, error
+level = "info"

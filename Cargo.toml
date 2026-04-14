@@ -1,0 +1,53 @@
+[workspace]
+members = ["crates/*"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/vidyabodepudi/Vapor"
+description = "Unidirectional LLM token compression runtime — Compression (input) + Vapor (output)"
+
+[workspace.dependencies]
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Async runtime + HTTP
+tokio = { version = "1", features = ["full"] }
+axum = "0.8"
+hyper = { version = "1", features = ["full"] }
+hyper-util = { version = "0.1", features = ["full"] }
+reqwest = { version = "0.12", features = ["json", "stream", "rustls-tls"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["limit"] }
+http-body-util = "0.1"
+
+# Tokenization
+tiktoken-rs = "0.6"
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Storage + hashing
+rusqlite = { version = "0.32", features = ["bundled"] }
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+
+# Text processing
+regex = "1"
+
+# Internal crates
+vapor-core = { path = "crates/vapor-core" }
+vapor-compress = { path = "crates/vapor-compress" }
+vapor-context = { path = "crates/vapor-context" }
+vapor-prompt = { path = "crates/vapor-prompt" }
