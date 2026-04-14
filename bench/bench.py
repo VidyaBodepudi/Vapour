@@ -18,7 +18,7 @@ import urllib.error
 import re
 import os
 
-API_KEY = os.environ.get("GEMINI_API_KEY", "AIzaSyCQR8g5eEv-l-gnlU0pj9JVjrI4eLf0dDY")
+API_KEY = os.environ.get("GEMINI_API_KEY", "")
 MODELS = ["gemini-3-flash-preview", "gemini-3.1-pro-preview"]
 BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models"
 
