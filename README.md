@@ -4,6 +4,8 @@
 
 Vapor sits between your client and the LLM API. Every request passes through a multi-stage compression pipeline that strips waste, deduplicates content, and injects format instructions — directly reducing your billed token count.
 
+# PLEASE NOTE. I learned through this, that this approach actually doesn't solve the token budget. it just helps reduce the visible output but the models have already generated the full output, and Vapour just shrinks the received text. It was a fun learning projet though
+
 | Mechanism | How It Works | Savings |
 |:----------|:-------------|:--------|
 | **Extractive Compression** | Filler removal, dedup, delta caching, tool routing | 15-40% input |
